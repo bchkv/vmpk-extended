@@ -237,3 +237,24 @@ install (TARGETS vmpk
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     BUNDLE DESTINATION .
 )
+
+# Drumstick discovers MIDI backends inside the application bundle at runtime.
+# Include them in build-tree apps too, not only dependency-deploy installs.
+if(APPLE)
+    find_path(VMPK_DRUMSTICK_PLUGIN_DIR
+        NAMES libdrumstick-rt-macsynth.so libdrumstick-rt-macsynth.dylib
+        HINTS "${Drumstick_DIR}/../../drumstick2"
+              "${Drumstick_DIR}/lib/drumstick2"
+        DOC "Directory containing Drumstick runtime MIDI backend plugins")
+    if(NOT VMPK_DRUMSTICK_PLUGIN_DIR)
+        message(FATAL_ERROR "Drumstick MIDI backends not found. Set VMPK_DRUMSTICK_PLUGIN_DIR to the installed drumstick2 plugin directory.")
+    endif()
+    add_custom_command(TARGET vmpk POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory
+            "$<TARGET_BUNDLE_DIR:vmpk>/Contents/PlugIns/drumstick2"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${VMPK_DRUMSTICK_PLUGIN_DIR}"
+            "$<TARGET_BUNDLE_DIR:vmpk>/Contents/PlugIns/drumstick2"
+        COMMENT "Bundling Drumstick MIDI backends"
+        VERBATIM)
+endif()

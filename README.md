@@ -63,7 +63,7 @@ For Homebrew Qt, `qttools` provides LinguistTools. Drumstick was built separatel
 
 On Apple Silicon, if compilation fails in Qt's `qyieldcpu.h` with an undeclared `__yield`, the local build was completed by adding `-DCMAKE_CXX_FLAGS="-include arm_acle.h"` when configuring CMake.
 
-On macOS, the build produces `build/src/vmpk.app`. It can be copied as **VMPK.app**, but a development build can depend on libraries outside the bundle. Package Qt, Drumstick, and the MIDI backend plugins before distributing a standalone app. No standalone release is provided by this README.
+On macOS, the build produces `build/src/vmpk.app` and includes Drumstick MIDI backend plugins in the bundle. If they are installed in a nonstandard location, configure with `-DVMPK_DRUMSTICK_PLUGIN_DIR=/path/to/drumstick2`. It can be copied as **VMPK.app**, but a development build can depend on libraries outside the bundle. Package Qt, Drumstick, and the MIDI backend plugins before distributing a standalone app. No standalone release is provided by this README.
 
 ## Status
 
